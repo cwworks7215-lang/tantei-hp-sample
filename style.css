@@ -1,0 +1,166 @@
+/* 寸法はデイライト法律事務所(スマホ表示)の実測値に合わせています
+   ヘッダー固定50px / ヒーロー300px / h1帯22px・12px / h2 22px・行30px・字間1px・上25px下10px
+   本文15px・行24px・段落下18px / 左右余白20px / 画面下の固定帯:上下7px+見出し16px太字+ボタン高60px */
+:root{
+  --navy:#16325c;
+  --navy-d:#0f2445;
+  --green:#a8dcc5;
+  --green-l:#e7f4ee;
+  --gray:#f2f3f3;
+  --gray-m:#81858a;
+  --text:#1d1f22;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font-family:"Noto Sans JP",YuGothic,"Yu Gothic",sans-serif;font-size:15px;line-height:27px;color:var(--text);background:#fff;padding-bottom:112px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy)}
+ul,ol{list-style:none}
+
+.sample-note{position:fixed;top:50px;left:0;right:0;z-index:30;background:#fff8d6;color:#5a4a00;font-size:11px;line-height:18px;text-align:center;padding:2px 8px;border-bottom:1px solid #eadf9f}
+
+/* ヘッダー */
+.header{position:fixed;top:0;left:0;right:0;height:50px;background:#fff;z-index:40;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e6e8}
+.logo{display:block;padding:0 0 0 10px}
+.logo img{height:36px;width:auto}
+.hnav{display:flex;height:50px}
+.hnav li{width:50px;height:50px}
+.hnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:50px;font-size:10px;line-height:14px;color:#fff;text-decoration:none;background:var(--navy)}
+.hnav li+li a{background:var(--navy-d)}
+.ico{display:block;width:20px;height:20px;margin-bottom:2px;background:no-repeat center/contain}
+.ico-pin{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
+.ico-menu{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E")}
+.ico-tel{width:26px;height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'/%3E%3C/svg%3E")}
+.ico-line{width:26px;height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316325c' stroke-width='1.8'%3E%3Cpath d='M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6 4.4-2.7C18.7 18.2 22 15 22 11c0-4.4-4.5-8-10-8z'/%3E%3C/svg%3E")}
+
+/* ヒーロー(デイライト: 写真375x300+白い明朝の短いコピー+下端に灰色のh1帯) */
+.hero{position:relative;margin-top:70px;height:300px;overflow:hidden;background:var(--green)}
+.hero-img{position:absolute;top:0;bottom:0;right:-24px;width:56%}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.hero-copy{position:absolute;left:20px;top:56px;font-family:"Shippori Mincho",serif;font-weight:700;font-size:23px;line-height:42px;letter-spacing:2px;color:var(--navy-d)}
+.hero-h1{position:absolute;left:0;right:0;bottom:0;height:22px;background:rgba(129,133,137,.92);color:#fff;font-size:12px;line-height:22px;font-weight:400;text-align:right;padding:0 10px}
+
+/* セクション */
+.sec{padding:20px 20px 30px}
+.h2{position:relative;font-size:22px;line-height:30px;letter-spacing:1px;font-weight:700;color:var(--navy);padding:25px 5px 10px;margin-bottom:20px}
+.h2::after{content:"";position:absolute;left:5px;bottom:0;width:26px;height:3px;background:var(--green)}
+.sec p{margin:7.5px 0 18px;line-height:24px}
+.tmp{font-size:12px;line-height:20px!important;color:var(--gray-m)}
+
+/* 代表あいさつ */
+.greet-photo{width:66%;margin:0 auto 14px}
+.greet-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.greet-photo figcaption{font-size:12px;line-height:20px;color:var(--gray-m);text-align:right;margin-top:4px}
+.greet-lead{font-family:"Shippori Mincho",serif;font-weight:700;font-size:19px;line-height:30px!important;color:var(--navy)}
+
+/* 選ばれる理由 */
+.reason{border-top:1px solid #d9dde0;padding:18px 0 6px}
+.reason:last-child{border-bottom:1px solid #d9dde0}
+.reason-no{font-family:"Shippori Mincho",serif;font-size:30px;line-height:30px!important;color:var(--green);font-weight:700;margin:0 0 4px!important;-webkit-text-stroke:.5px var(--navy)}
+.h3{font-size:18px;line-height:28px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.compare{background:var(--gray);padding:12px 10px 10px;margin:0 0 14px}
+.compare-title{font-size:13px;font-weight:700;margin:0 0 8px!important;line-height:20px!important}
+.compare-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.compare figure img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.compare figcaption{font-size:11px;line-height:18px;text-align:center;margin-top:3px}
+.compare .is-fam figcaption{color:var(--navy);font-weight:700}
+.supply{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;margin:0 0 16px;border:1px solid #b9c0c5;background:repeating-linear-gradient(45deg,#f4f5f6 0 10px,#e6e9eb 10px 11px)}
+.supply span{background:#fff;font-size:13px;line-height:20px;padding:6px 12px;color:#4b5258;border:1px solid #c9cfd3}
+.supply-tall{aspect-ratio:4/3}
+
+/* 調査サービス */
+.svc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d9dde0;border-left:1px solid #d9dde0}
+.svc li{border-right:1px solid #d9dde0;border-bottom:1px solid #d9dde0}
+.svc a{display:block;padding:14px 12px;font-weight:700;text-decoration:none;color:var(--navy);position:relative}
+.svc a::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-top:2px solid var(--green);border-right:2px solid var(--green);transform:translateY(-50%) rotate(45deg)}
+
+/* お客様の声 */
+.voice{background:var(--green-l);padding:14px 16px 2px;margin-bottom:14px;border-left:4px solid var(--navy)}
+.voice-who{font-weight:700;color:var(--navy);margin:0 0 4px!important}
+
+/* 料金 */
+.price{width:100%;border-collapse:collapse;margin:4px 0 10px}
+.price th,.price td{border-bottom:1px solid #d9dde0;padding:14px 4px;vertical-align:middle}
+.price tr:first-child th,.price tr:first-child td{border-top:2px solid var(--navy)}
+.price th{text-align:left;font-size:15px;color:var(--navy);width:52%}
+.price small{display:block;font-size:11px;line-height:17px;font-weight:400;color:var(--gray-m)}
+.price td{text-align:right;font-size:13px}
+.price b{font-family:"Shippori Mincho",serif;font-size:24px;color:var(--navy)}
+
+/* 流れ */
+.flow li{position:relative;padding:0 0 18px 0}
+.flow-h{display:flex;align-items:center;gap:10px;font-size:18px;line-height:28px;color:var(--navy);background:var(--gray);padding:8px 12px}
+.flow-h span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--navy);color:#fff;font-size:15px}
+.flow li p{margin:8px 0 8px!important}
+.flow li:not(:last-child)::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:10px solid var(--green)}
+.flow img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* FAQ */
+.faq{border-bottom:1px solid #d9dde0}
+.faq summary{list-style:none;cursor:pointer;padding:14px 28px 14px 30px;position:relative;font-weight:700;color:var(--navy);line-height:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:4px;top:13px;font-family:"Shippori Mincho",serif;font-size:18px;color:var(--navy)}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:20px;color:var(--gray-m)}
+.faq[open] summary::after{content:"−"}
+.faq p{padding:0 4px 0 30px;margin:0 0 14px!important}
+
+/* 法人・同業 */
+.biz{display:block;text-decoration:none;color:var(--text);border:1px solid var(--navy);border-top-width:4px;padding:14px 16px;margin-bottom:14px;position:relative}
+.biz span{display:block}
+.biz-for{font-size:12px;line-height:20px;color:var(--gray-m)}
+.biz-title{font-weight:700;color:var(--navy);font-size:16px;line-height:26px;margin:2px 0 6px;padding-right:20px}
+.biz-text{font-size:14px;line-height:23px}
+.biz::after{content:"";position:absolute;right:16px;top:44px;width:8px;height:8px;border-top:2px solid var(--navy);border-right:2px solid var(--navy);transform:rotate(45deg)}
+
+/* 問い合わせ */
+.contact{background:var(--gray)}
+.contact a{display:block;text-align:center;text-decoration:none;font-weight:700;margin-bottom:10px;border-radius:4px}
+.c-tel{background:var(--navy);color:#fff!important;font-size:24px;line-height:30px;padding:10px 0 12px;font-family:"Shippori Mincho",serif;letter-spacing:1px}
+.c-tel small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:12px;line-height:18px;font-weight:400;letter-spacing:0}
+.c-line{background:var(--green);color:var(--navy-d)!important;padding:16px 0}
+.c-form{background:#fff;border:1px solid var(--navy);padding:15px 0}
+.office{margin-top:18px;font-size:13px;line-height:21px}
+.office dt{font-weight:700;color:var(--navy);margin-top:8px}
+
+.footer{background:var(--navy-d);color:#cfd6df;padding:24px 20px;font-size:12px;line-height:20px}
+.footer img{height:32px;width:auto;background:#fff;padding:4px 8px;margin-bottom:10px}
+
+/* 画面下の固定帯(デイライト実測: 上下7px・灰緑→白の30度グラデ・見出し16px太字#333・2分割ボタン高60px・角丸4px) */
+.fixed-footer{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:7px 8px;background:linear-gradient(30deg,#e3ebeb 0%,#fff 100%);border-top:2px solid var(--navy)}
+.ff-label{text-align:center;font-size:16px;line-height:24px;font-weight:700;color:#333;margin-bottom:4px}
+.ff-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:560px;margin:0 auto}
+.ff-btns a{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:4px;text-decoration:none;font-weight:700;font-size:16px;line-height:21px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ff-btns .ico{margin:0}
+.ff-tel{background:var(--navy);color:#fff!important}
+.ff-line{background:var(--green);color:var(--navy-d)!important}
+
+/* PC(900px以上): 本文は幅1000pxの中で左寄せ2段、ヒーローは高さ480px */
+@media (min-width:900px){
+  body{font-size:16px}
+  .logo img{height:40px}
+  .hero{height:480px}
+  .hero-img{width:46%;right:calc(50% - 500px)}
+  .hero-img img{object-position:50% 8%}
+  .hero-copy{left:calc(50% - 480px);top:150px;font-size:42px;line-height:66px}
+  .hero-h1{font-size:13px}
+  .sec{max-width:1000px;margin:0 auto;padding:30px 20px 50px}
+  .contact{max-width:none}
+  .contact > *{max-width:960px;margin-left:auto;margin-right:auto}
+  .h2{font-size:28px;line-height:40px}
+  .greet{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+  .greet-photo{width:100%}
+  .reason{display:grid;grid-template-columns:90px 1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:30px;padding:26px 0}
+  .reason-no{grid-column:1;grid-row:1/4;font-size:44px;line-height:44px!important}
+  .reason .h3{grid-column:2;grid-row:1}
+  .reason > p:not(.reason-no){grid-column:2;grid-row:2}
+  .reason-media{grid-column:3;grid-row:1/4}
+  .svc{grid-template-columns:repeat(4,1fr)}
+  #voice{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  #voice .h2{grid-column:1/3}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .flow li:not(:last-child)::after{display:none}
+  #biz{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  #biz .h2{grid-column:1/3}
+  .contact a{display:inline-block;width:31%;margin-right:2%;vertical-align:middle}
+  .footer p,.footer img{max-width:960px;margin-left:auto;margin-right:auto}
+}

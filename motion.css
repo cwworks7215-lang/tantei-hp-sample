@@ -1,0 +1,47 @@
+/* ===== 動き(共通) ===== */
+/* ヒーロー:写真のゆっくり拡大 */
+.zoom-wrap{display:block;overflow:hidden;width:100%;height:100%}
+.zoom-wrap img{transform-origin:65% 40%;animation:heroZoom 10s cubic-bezier(.25,.1,.25,1) forwards}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+/* ヒーロー:コピーを1行ずつ */
+.js .hero-copy .ln{display:inline-block;opacity:0;transform:translateY(18px);animation:lineUp .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i) * .15s)}
+@keyframes lineUp{to{opacity:1;transform:none}}
+/* スクロール出現 */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+/* 固定帯:スクロール後にスッと出る */
+.fixed-footer{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.js .fixed-footer.ff-off{transform:translateY(110%);opacity:0;pointer-events:none}
+/* 電話ボタンの控えめな光 */
+.ff-tel{position:relative;overflow:hidden}
+.ff-tel::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);animation:shine 6s ease-in-out 2s infinite;pointer-events:none}
+@keyframes shine{0%{left:-60%}22%,100%{left:130%}}
+
+/* ===== 暗所の比較スライダー ===== */
+.dk{display:grid;grid-template-columns:1fr 3fr;gap:8px;align-items:start}
+.dk-eye img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.dk-eye figcaption{font-size:11px;line-height:18px;text-align:center;margin-top:4px;color:#aab6c3}
+.cs{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--p:50%;outline:1px solid rgba(147,183,168,.6)}
+.cs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.cs .cs-top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cs-bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);pointer-events:none}
+.cs-knob{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(16,34,61,.85);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center}
+.cs-knob::before,.cs-knob::after{content:"";width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.cs-knob::before{border-right:6px solid #fff;margin-right:4px}
+.cs-knob::after{border-left:6px solid #fff}
+.cs-lb{position:absolute;top:6px;font-size:11px;line-height:16px;padding:3px 7px;color:#fff;background:rgba(10,20,36,.72);pointer-events:none;white-space:nowrap}
+.cs-lb-l{left:6px}
+.cs-lb{transition:opacity .2s}.cs-noL .cs-lb-l,.cs-noR .cs-lb-r{opacity:0}
+.cs-lb-r{right:6px;background:rgba(16,34,61,.9);border:1px solid #93b7a8;font-weight:700}
+.cs input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
+.cs input:focus-visible ~ .cs-bar .cs-knob{outline:2px solid #93b7a8;outline-offset:2px}
+.cs-hint{font-size:11px;line-height:18px;margin-top:4px;color:#aab6c3;text-align:center}
+@media (min-width:900px){.cs-lb{font-size:12px;top:10px}.cs-lb-l{left:10px}.cs-lb-r{right:10px}.cs-knob{width:40px;height:40px;margin:-20px 0 0 -20px}}
+
+@media (prefers-reduced-motion:reduce){
+  .zoom-wrap img,.ff-tel::after{animation:none}
+  .js .hero-copy .ln{animation:none;opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .fixed-footer{transition:none}
+  .js .fixed-footer.ff-off{transform:none;opacity:1;pointer-events:auto}
+}

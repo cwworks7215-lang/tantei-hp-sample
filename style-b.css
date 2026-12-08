@@ -180,3 +180,18 @@ a{color:inherit}
   body{padding-bottom:0}
   .footer{padding-bottom:110px}
 }
+
+/* ===== 12/8 修正: ロゴを紺に馴染ませる・PCの固定帯を額縁にかぶせない ===== */
+.header{padding-left:0}
+.logo{align-self:stretch;display:flex;align-items:center;background:var(--paper);padding:0 16px 0 14px;border-right:1px solid var(--sage);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);padding-right:26px;border-right:0}
+.logo img{background:none;padding:0;height:30px}
+@media (min-width:900px){
+  .header{padding-left:0}
+  .logo{padding-left:max(24px,calc(50% - 560px));padding-right:40px;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%)}
+  .logo img{height:36px}
+  .fixed-footer{left:0;right:0;bottom:0;width:auto;height:58px;border:0;border-top:1px solid var(--sage);box-shadow:0 -4px 16px rgba(0,0,0,.18);background:var(--navy);padding:0 calc(50% - 300px);gap:0}
+  .fixed-footer a{flex-direction:row;gap:12px;font-size:16px}
+  .fixed-footer small{font-size:11px}
+  body{padding-bottom:58px}
+  .footer{padding-bottom:36px}
+}

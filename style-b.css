@@ -47,7 +47,9 @@ a{color:inherit}
 .row-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
 .row-photo.wide img{aspect-ratio:3/2;object-position:50% 25%}
 #greeting .row-photo{width:90%}
-#reason .row-photo img{filter:saturate(.5)}
+.rs{display:grid;gap:40px}
+.rs-item{border-top:1px solid var(--line);padding-top:28px}
+.rs-item p:last-child{margin-bottom:0}
 .num-2{margin-top:40px!important}
 
 /* 03 機材 */
@@ -137,7 +139,7 @@ a{color:inherit}
   .header{padding:0 max(24px,calc(50% - 560px))}
   .logo img{height:40px}
   .h-tel{font-size:22px;line-height:26px}
-  .sec{padding:110px calc(50% - 540px)}
+  .sec{padding:110px max(40px,calc(50% - 540px))}
   .h2{font-size:32px;line-height:50px;margin-bottom:48px}
   #message,#price,#faq,.contact{display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:start}
   #message .h2,#price .h2,#faq .h2,.contact .h2{margin-bottom:0}
@@ -145,7 +147,7 @@ a{color:inherit}
   .row > *{flex:1}
   .row-rev{flex-direction:row-reverse}
   #greeting .row-photo{flex:0 0 440px;width:auto}
-  #reason .row-photo{flex:0 0 400px}
+  .rs{grid-template-columns:1fr 1fr;gap:0 64px}
   .num{font-size:72px;line-height:72px}
   .h3{font-size:28px;line-height:44px}
   #equipment{display:grid;grid-template-columns:400px 1fr;column-gap:72px;align-items:start}
@@ -162,7 +164,7 @@ a{color:inherit}
   .flow li::before{left:0;top:-15px}
   .biz-list{display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .biz:last-child{border-bottom:0}
-  .footer{padding:36px calc(50% - 540px)}
+  .footer{padding:36px max(40px,calc(50% - 540px))}
   .fixed-footer{left:auto;right:24px;bottom:20px;width:440px;height:64px;border:1px solid var(--sage);box-shadow:0 4px 18px rgba(0,0,0,.25)}
   body{padding-bottom:0}
   .footer{padding-bottom:110px}

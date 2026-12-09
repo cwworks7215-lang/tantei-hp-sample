@@ -25,13 +25,6 @@ a{color:inherit}
 .h-tel small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:10px;line-height:14px;color:var(--sage);letter-spacing:0}
 
 /* ヒーロー: 紺の面に大きな明朝、写真は細い線の額 */
-.hero{margin-top:76px;background:var(--navy);color:#fff;padding:44px 24px 0;overflow:hidden}
-.hero-copy{font-family:var(--min);font-weight:700;font-size:32px;line-height:50px;letter-spacing:3px}
-.hero-h1{margin-top:18px;font-size:13px;line-height:22px;font-weight:400;color:#c9d3de}
-.hero-tags{display:flex;gap:16px;margin-top:16px;font-size:12px;color:var(--sage)}
-.hero-tags li{border-bottom:1px solid var(--sage);line-height:22px}
-.hero-photo{width:100%;margin:32px 0 0;border:1px solid rgba(147,183,168,.7);border-bottom:0;padding:10px 10px 0}
-.hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:70% 20%}
 
 /* セクション */
 .sec{padding:64px 24px}
@@ -53,7 +46,7 @@ a{color:inherit}
 .row + .row{margin-top:64px}
 .row-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
 .row-photo.wide img{aspect-ratio:3/2;object-position:50% 25%}
-#greeting .row-photo{width:78%}
+#greeting .row-photo{width:90%}
 #reason .row-photo img{filter:saturate(.5)}
 .num-2{margin-top:40px!important}
 
@@ -144,12 +137,6 @@ a{color:inherit}
   .header{padding:0 max(24px,calc(50% - 560px))}
   .logo img{height:40px}
   .h-tel{font-size:22px;line-height:26px}
-  .hero{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:end;padding:0 calc(50% - 540px)}
-  .hero-text{padding:90px 0 100px}
-  .hero-copy{font-size:52px;line-height:84px;letter-spacing:6px}
-  .hero-h1{font-size:15px;margin-top:28px}
-  .hero-tags{font-size:14px;gap:24px;margin-top:24px}
-  .hero-photo{width:100%;margin:60px 0 0}
   .sec{padding:110px calc(50% - 540px)}
   .h2{font-size:32px;line-height:50px;margin-bottom:48px}
   #message,#price,#faq,.contact{display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:start}
@@ -157,7 +144,7 @@ a{color:inherit}
   .row{flex-direction:row;align-items:center;gap:72px}
   .row > *{flex:1}
   .row-rev{flex-direction:row-reverse}
-  #greeting .row-photo{flex:0 0 380px;width:auto}
+  #greeting .row-photo{flex:0 0 440px;width:auto}
   #reason .row-photo{flex:0 0 400px}
   .num{font-size:72px;line-height:72px}
   .h3{font-size:28px;line-height:44px}
@@ -194,4 +181,42 @@ a{color:inherit}
   .fixed-footer small{font-size:11px}
   body{padding-bottom:58px}
   .footer{padding-bottom:36px}
+}
+
+/* ヒーロー(v4): 暗所の撮影例を全面に、紺を重ねる。細い線の額は維持、ボタンは明るい下地 */
+.hero{position:relative;margin-top:76px;overflow:hidden;background:var(--navy);color:#fff}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;filter:blur(.6px) saturate(.75)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,34,61,.68) 0%,rgba(16,34,61,.82) 60%,rgba(16,34,61,.92) 100%)}
+.hero::after{content:"";position:absolute;inset:12px;z-index:1;border:1px solid rgba(147,183,168,.6);pointer-events:none}
+.hero-body{position:relative;z-index:2;padding:40px 24px 30px}
+.hero-area{font-size:12px;line-height:22px;letter-spacing:2px;color:var(--sage);border-bottom:1px solid var(--sage);display:inline-block}
+.hero-copy{margin-top:16px;font-family:var(--min);font-weight:700;font-size:32px;line-height:50px;letter-spacing:3px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero-lead{margin-top:14px;font-size:14px;line-height:24px;color:#dfe6ee}
+.hero-cta{display:grid;gap:10px;margin-top:22px}
+.hb{display:block;text-align:center;text-decoration:none;font-family:var(--min);font-weight:700;font-size:20px;line-height:26px;padding:8px 10px 9px;color:var(--navy)!important;background:#fff;letter-spacing:1px}
+.hb small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:11px;line-height:16px;font-weight:400;color:#4d5560;letter-spacing:0}
+.hb-line{background:#e2eee8}
+.hero-cap{margin-top:12px;font-size:10px;line-height:16px;color:rgba(255,255,255,.6)}
+.hero-h1{position:relative;z-index:2;margin:0 24px;padding:12px 0 30px;border-top:1px solid rgba(147,183,168,.4);font-size:12px;line-height:20px;font-weight:400;color:#c9d3de}
+.cmp-t small{display:block;font-size:12px;line-height:20px;font-weight:400;letter-spacing:0;opacity:.8}
+
+/* スマホ: 写真は上420pxだけに敷き、車が見える下側は紺を薄く。寄り添う一言とボタンは写真の下の紺の面に置く */
+@media (max-width:899px){
+  .hero-img,.hero::before{bottom:auto;height:420px}
+  .hero::before{background:linear-gradient(180deg,rgba(16,34,61,.8) 0%,rgba(16,34,61,.6) 40%,rgba(16,34,61,.3) 62%,rgba(16,34,61,.3) 86%,rgb(16,34,61) 100%)}
+  .hero-img img{object-position:52% 50%}
+  .hero-lead{margin-top:262px}
+}
+@media (min-width:900px){
+  .hero::before{background:linear-gradient(90deg,rgba(16,34,61,.92) 0%,rgba(16,34,61,.8) 45%,rgba(16,34,61,.42) 100%)}
+  .hero::after{inset:20px}
+  .hero-img img{object-position:50% 62%}
+  .hero-body{max-width:1080px;margin:0 auto;padding:100px 0 40px}
+  .hero-copy{margin-top:22px;font-size:52px;line-height:80px;letter-spacing:6px}
+  .hero-lead{font-size:16px;line-height:28px;margin-top:16px}
+  .hero-cta{grid-template-columns:280px 280px;gap:16px;margin-top:30px}
+  .hb{font-size:22px;line-height:28px;padding:10px 10px 11px}
+  .hero-cap{font-size:11px}
+  .hero-h1{max-width:1080px;margin:0 auto 60px;padding:14px 0 0;font-size:14px}
 }

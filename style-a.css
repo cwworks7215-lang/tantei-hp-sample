@@ -35,14 +35,6 @@ ul,ol{list-style:none}
 .ico-line{width:26px;height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1b33' stroke-width='1.8'%3E%3Cpath d='M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6 4.4-2.7C18.7 18.2 22 15 22 11c0-4.4-4.5-8-10-8z'/%3E%3C/svg%3E")}
 
 /* ヒーロー: 実写の面談写真を全面に、左を紺で沈めて白の明朝 */
-.hero{position:relative;margin-top:70px;height:320px;overflow:hidden;background:var(--navy-d)}
-.hero-img{position:absolute;inset:0}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:72% 30%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,27,51,.94) 0%,rgba(11,27,51,.8) 38%,rgba(11,27,51,.15) 70%,rgba(11,27,51,0) 100%)}
-.hero-body{position:absolute;z-index:2;left:20px;top:50px}
-.hero-copy{font-family:"Shippori Mincho",serif;font-weight:700;font-size:24px;line-height:42px;letter-spacing:2px;color:#fff}
-.hero-sub{margin-top:14px;font-size:12px;line-height:20px;color:#fff;border-left:2px solid var(--sage);padding-left:8px}
-.hero-h1{position:absolute;z-index:2;left:0;right:0;bottom:0;height:22px;background:rgba(111,117,123,.92);color:#fff;font-size:12px;line-height:22px;font-weight:400;text-align:right;padding:0 10px}
 
 /* セクション */
 .sec{padding:24px 20px 36px}
@@ -56,7 +48,7 @@ ul,ol{list-style:none}
 .note{font-size:12px;line-height:20px;color:#aeb8c4}
 
 /* 代表あいさつ */
-.greet-photo{width:70%;margin:0 auto 18px}
+.greet-photo{width:88%;margin:0 auto 18px}
 .greet-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
 .greet-lead{font-family:"Shippori Mincho",serif;font-weight:700;font-size:19px;line-height:30px;color:var(--navy)}
 
@@ -154,18 +146,10 @@ ul,ol{list-style:none}
   body{font-size:16px;line-height:27px}
   .logo img{height:40px}
   .in{max-width:1080px;margin:0 auto}
-  .hero{height:520px}
-  .hero-img{left:38%}
-  .hero-img img{object-position:60% 30%}
-  .hero::before{background:linear-gradient(90deg,var(--navy-d) 0%,var(--navy-d) 38%,rgba(11,27,51,.55) 46%,rgba(11,27,51,0) 60%)}
-  .hero-body{left:calc(50% - 520px);top:140px}
-  .hero-copy{font-size:44px;line-height:70px;letter-spacing:4px}
-  .hero-sub{font-size:14px;margin-top:22px}
-  .hero-h1{font-size:13px}
   .sec{padding:40px 40px 64px}
   .h2{font-size:28px;line-height:40px;margin-bottom:28px}
   .msg-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-  .greet{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start}
+  .greet{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:start}
   .greet-photo{width:100%;margin:0}
   .greet-lead{font-size:24px;line-height:38px}
   .reason-pair{display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -181,4 +165,40 @@ ul,ol{list-style:none}
   .flow-photo{width:100%;margin:0}
   .contact-in{max-width:720px}
   .footer{padding:30px 40px}
+}
+
+/* ヒーロー(v4): fam使用のカメラで撮った暗所の写真を全面に、紺を重ねて白の明朝。明るいボタンで暗さを中和 */
+.hero{position:relative;margin-top:70px;overflow:hidden;background:var(--navy-d)}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;filter:blur(.6px) saturate(.8)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,27,51,.62) 0%,rgba(11,27,51,.78) 55%,rgba(11,27,51,.9) 100%)}
+.hero-body{position:relative;z-index:2;padding:30px 20px 46px}
+.hero-area{display:inline-block;font-size:12px;line-height:24px;letter-spacing:1px;color:#fff;border:1px solid var(--sage);padding:0 10px}
+.hero-copy{margin-top:14px;font-family:"Shippori Mincho",serif;font-weight:700;font-size:30px;line-height:46px;letter-spacing:2px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero-lead{margin-top:12px;font-size:14px;line-height:24px;color:#e8edf2}
+.hero-cta{display:grid;gap:10px;margin-top:20px}
+.hb{display:block;border-radius:4px;text-align:center;text-decoration:none;font-weight:700;font-size:19px;line-height:26px;padding:8px 10px 9px;color:var(--navy-d)!important;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hb small{display:block;font-size:11px;line-height:16px;font-weight:400;color:#4d5560}
+.hb-line{background:#e4efe9}
+.hero-cap{margin-top:12px;font-size:10px;line-height:16px;color:rgba(255,255,255,.62)}
+.hero-h1{position:absolute;z-index:2;left:0;right:0;bottom:0;height:22px;background:rgba(111,117,123,.92);color:#fff;font-size:12px;line-height:22px;font-weight:400;text-align:right;padding:0 10px}
+.shot-title small,.cmp-t small{display:block;font-size:12px;line-height:20px;font-weight:400;letter-spacing:0;opacity:.8}
+
+/* スマホ: 写真は上420pxだけに敷き、車が見える下側は紺を薄く。寄り添う一言とボタンは写真の下の紺の面に置く */
+@media (max-width:899px){
+  .hero-img,.hero::before{bottom:auto;height:420px}
+  .hero::before{background:linear-gradient(180deg,rgba(11,27,51,.8) 0%,rgba(11,27,51,.6) 40%,rgba(11,27,51,.3) 62%,rgba(11,27,51,.3) 86%,rgb(11,27,51) 100%)}
+  .hero-img img{object-position:52% 50%}
+  .hero-lead{margin-top:262px}
+}
+@media (min-width:900px){
+  .hero-img img{object-position:50% 62%}
+  .hero::before{background:linear-gradient(90deg,rgba(11,27,51,.9) 0%,rgba(11,27,51,.78) 42%,rgba(11,27,51,.4) 100%)}
+  .hero-body{max-width:1080px;margin:0 auto;padding:96px 0 84px}
+  .hero-copy{margin-top:20px;font-size:46px;line-height:70px;letter-spacing:4px}
+  .hero-lead{font-size:16px;line-height:28px;margin-top:16px}
+  .hero-cta{grid-template-columns:270px 270px;gap:14px;margin-top:28px}
+  .hb{font-size:21px;line-height:28px;padding:10px 10px 11px}
+  .hero-cap{font-size:11px;margin-top:16px}
+  .hero-h1{font-size:13px}
 }

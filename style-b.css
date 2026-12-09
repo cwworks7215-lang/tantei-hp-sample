@@ -183,40 +183,36 @@ a{color:inherit}
   .footer{padding-bottom:36px}
 }
 
-/* ヒーロー(v4): 暗所の撮影例を全面に、紺を重ねる。細い線の額は維持、ボタンは明るい下地 */
+/* ヒーロー(v5): 紺の地に細い線の額。相談の場面の写真を額の中に置く。売りは「代表が担当・案件数を制限」、4つの強みを帯で */
 .hero{position:relative;margin-top:76px;overflow:hidden;background:var(--navy);color:#fff}
-.hero-img{position:absolute;inset:0}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;filter:blur(.6px) saturate(.75)}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,34,61,.68) 0%,rgba(16,34,61,.82) 60%,rgba(16,34,61,.92) 100%)}
 .hero::after{content:"";position:absolute;inset:12px;z-index:1;border:1px solid rgba(147,183,168,.6);pointer-events:none}
-.hero-body{position:relative;z-index:2;padding:40px 24px 30px}
+.hero-img{position:relative;z-index:2;margin:24px 24px 0;height:190px;outline:1px solid rgba(147,183,168,.6);outline-offset:5px}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.hero-body{position:relative;z-index:2;padding:18px 24px 26px}
 .hero-area{font-size:12px;line-height:22px;letter-spacing:2px;color:var(--sage);border-bottom:1px solid var(--sage);display:inline-block}
-.hero-copy{margin-top:16px;font-family:var(--min);font-weight:700;font-size:32px;line-height:50px;letter-spacing:3px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.hero-lead{margin-top:14px;font-size:14px;line-height:24px;color:#dfe6ee}
-.hero-cta{display:grid;gap:10px;margin-top:22px}
-.hb{display:block;text-align:center;text-decoration:none;font-family:var(--min);font-weight:700;font-size:20px;line-height:26px;padding:8px 10px 9px;color:var(--navy)!important;background:#fff;letter-spacing:1px}
-.hb small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:11px;line-height:16px;font-weight:400;color:#4d5560;letter-spacing:0}
+.hero-copy{margin-top:10px;font-family:var(--min);font-weight:700;font-size:25px;line-height:38px;letter-spacing:1px;word-break:keep-all}
+.hero-lead{margin-top:8px;font-size:14px;line-height:23px;color:#dfe6ee}
+.hero-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(147,183,168,.5);border-left:1px solid rgba(147,183,168,.5)}
+.hero-pts li{font-size:13px;line-height:20px;font-weight:700;padding:8px 6px;text-align:center;border-right:1px solid rgba(147,183,168,.5);border-bottom:1px solid rgba(147,183,168,.5)}
+.hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.hb{display:block;text-align:center;text-decoration:none;font-family:var(--min);font-weight:700;font-size:15px;line-height:22px;padding:7px 4px 8px;color:var(--navy)!important;background:#fff;letter-spacing:0}
+.hb small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:10px;line-height:15px;font-weight:400;color:#4d5560;letter-spacing:0}
 .hb-line{background:#e2eee8}
-.hero-cap{margin-top:12px;font-size:10px;line-height:16px;color:rgba(255,255,255,.6)}
-.hero-h1{position:relative;z-index:2;margin:0 24px;padding:12px 0 30px;border-top:1px solid rgba(147,183,168,.4);font-size:12px;line-height:20px;font-weight:400;color:#c9d3de}
+.hero-h1{position:relative;z-index:2;margin:0 24px;padding:10px 0 26px;border-top:1px solid rgba(147,183,168,.4);font-size:12px;line-height:20px;font-weight:400;color:#c9d3de}
 .cmp-t small{display:block;font-size:12px;line-height:20px;font-weight:400;letter-spacing:0;opacity:.8}
-
-/* スマホ: 写真は上420pxだけに敷き、車が見える下側は紺を薄く。寄り添う一言とボタンは写真の下の紺の面に置く */
-@media (max-width:899px){
-  .hero-img,.hero::before{bottom:auto;height:420px}
-  .hero::before{background:linear-gradient(180deg,rgba(16,34,61,.8) 0%,rgba(16,34,61,.6) 40%,rgba(16,34,61,.3) 62%,rgba(16,34,61,.3) 86%,rgb(16,34,61) 100%)}
-  .hero-img img{object-position:52% 50%}
-  .hero-lead{margin-top:262px}
-}
+#greeting .row-photo img{aspect-ratio:2/3;object-position:50% 0}
 @media (min-width:900px){
-  .hero::before{background:linear-gradient(90deg,rgba(16,34,61,.92) 0%,rgba(16,34,61,.8) 45%,rgba(16,34,61,.42) 100%)}
   .hero::after{inset:20px}
-  .hero-img img{object-position:50% 62%}
-  .hero-body{max-width:1080px;margin:0 auto;padding:100px 0 40px}
-  .hero-copy{margin-top:22px;font-size:52px;line-height:80px;letter-spacing:6px}
-  .hero-lead{font-size:16px;line-height:28px;margin-top:16px}
-  .hero-cta{grid-template-columns:280px 280px;gap:16px;margin-top:30px}
-  .hb{font-size:22px;line-height:28px;padding:10px 10px 11px}
-  .hero-cap{font-size:11px}
-  .hero-h1{max-width:1080px;margin:0 auto 60px;padding:14px 0 0;font-size:14px}
+  .hero{display:grid;grid-template-columns:1fr minmax(0,560px) minmax(0,460px) 1fr;column-gap:0;align-items:center;padding:70px 0 0}
+  .hero-body{grid-column:2;grid-row:1;padding:0 40px 0 0}
+  .hero-img{grid-column:3;grid-row:1;margin:0;height:420px;outline-offset:10px}
+  .hero-img img{object-position:62% 30%}
+  .hero-copy{margin-top:18px;font-size:38px;line-height:58px;letter-spacing:3px}
+  .hero-lead{font-size:16px;line-height:28px;margin-top:14px}
+  .hero-pts{margin-top:22px}
+  .hero-pts li{font-size:15px;padding:10px 8px}
+  .hero-cta{grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .hb{font-size:20px;line-height:28px;padding:10px 10px 11px}
+  .hb small{font-size:11px;line-height:16px}
+  .hero-h1{grid-column:2/4;grid-row:2;margin:56px 0 50px;padding:14px 0 0;font-size:14px}
 }
